@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonne Année 2026 ! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            cursor: crosshair;
+        }
+
+        .cursor-trail {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+            max-width: 800px;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .year {
+            font-size: 140px;
+            font-weight: 300;
+            letter-spacing: 15px;
+            color: #d4af37;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.4),
+                         0 5px 15px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+            animation: glow 3s ease-in-out infinite;
+            font-family: 'Georgia', serif;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 30px rgba(212, 175, 55, 0.4),
+                             0 5px 15px rgba(0, 0, 0, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 50px rgba(212, 175, 55, 0.8),
+                             0 5px 20px rgba(0, 0, 0, 0.4),
+                             0 0 80px rgba(212, 175, 55, 0.3);
+            }
+        }
+
+        .message {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 8px;
+            color: #e8e8e8;
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-in forwards;
+            animation-delay: 0.5s;
+            font-family: 'Georgia', serif;
+            text-transform: uppercase;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .wishes-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 50px 60px;
+            margin: 30px 0;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            animation: slideUp 1.2s ease-out forwards;
+            animation-delay: 1s;
+            max-width: 700px;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .wishes-card h2 {
+            color: #d4af37;
+            font-size: 28px;
+            font-weight: 300;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+            font-family: 'Georgia', serif;
+        }
+
+        .wishes-card p {
+            color: #e8e8e8;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-weight: 300;
+            font-family: 'Georgia', serif;
+        }
+
+        .emoji {
+            font-size: 40px;
+            display: inline-block;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .btn-fireworks {
+            background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
+            color: #1a1a1a;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            padding: 18px 45px;
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+            font-family: 'Georgia', serif;
+            text-transform: uppercase;
+        }
+
+        .btn-fireworks:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5);
+            background: linear-gradient(135deg, #f0c654 0%, #d4af37 100%);
+        }
+
+        .btn-fireworks:active {
+            transform: translateY(-1px);
+        }
+
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 75px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            cursor: pointer;
+            transition: transform 0.3s;
+            animation: float 6s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        .balloon:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-30px) translateX(10px);
+            }
+            50% {
+                transform: translateY(-15px) translateX(-10px);
+            }
+            75% {
+                transform: translateY(-25px) translateX(5px);
+            }
+        }
+
+        .countdown {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 200px;
+            font-weight: bold;
+            color: #d4af37;
+            text-shadow: 0 0 50px rgba(212, 175, 55, 0.8);
+            z-index: 10000;
+            font-family: 'Georgia', serif;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .celebration-text {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            font-weight: 300;
+            letter-spacing: 20px;
+            color: #d4af37;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.8);
+            z-index: 10000;
+            font-family: 'Georgia', serif;
+            opacity: 0;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        @keyframes countdownPulse {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.5);
+            }
+        }
+
+        @keyframes celebrationBurst {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0);
+            }
+            20% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.3);
+            }
+            80% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-10px) rotate(-5deg); }
+            75% { transform: translateX(10px) rotate(5deg); }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .year {
+                font-size: 80px;
+            }
+            .message {
+                font-size: 22px;
+            }
+            .wishes-card h2 {
+                font-size: 26px;
+            }
+            .wishes-card p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="countdown" id="countdown"></div>
+    <div class="celebration-text" id="celebrationText"></div>
+    
+    <div class="container">
+        <div class="year">2026</div>
+        <div class="message">Meilleurs Vœux !</div>
+        
+        <div class="wishes-card">
+            <h2>Bonne Année</h2>
+            <p>Que cette nouvelle année t'apporte joie, santé et succès !</p>
+            <p>Que tous tes rêves se réalisent et que chaque jour soit rempli de bonheur.</p>
+            <p>Merci pour cette année passée ensemble, et vivement les aventures qui nous attendent !</p>
+            <p><strong>✨ Santé, Amour et Prospérité pour 2026 ! ✨</strong></p>
+        </div>
+
+        <button class="btn-fireworks" onclick="launchSpectacularShow()">Rejouer le Spectacle</button>
+    </div>
+
+    <script>
+        // Créer des étoiles en arrière-plan
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Créer des ballons flottants
+        function createBalloons() {
+            const colors = ['#d4af37', '#f0c654', '#c9a961', '#e8d7a1', '#b8964f', '#daa520'];
+            for (let i = 0; i < 8; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.left = Math.random() * 90 + 5 + '%';
+                balloon.style.bottom = Math.random() * 30 + '%';
+                balloon.style.animationDelay = Math.random() * 2 + 's';
+                balloon.style.animationDuration = (4 + Math.random() * 4) + 's';
+                
+                balloon.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    popBalloon(this);
+                });
+                
+                document.body.appendChild(balloon);
+            }
+        }
+
+        // Faire éclater un ballon
+        function popBalloon(balloon) {
+            const rect = balloon.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            
+            // Animation d'éclatement
+            balloon.style.transition = 'all 0.3s';
+            balloon.style.transform = 'scale(0)';
+            balloon.style.opacity = '0';
+            
+            // Particules d'éclatement
+            for (let i = 0; i < 12; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'confetti';
+                particle.style.backgroundColor = balloon.style.backgroundColor;
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                document.body.appendChild(particle);
+
+                const angle = (Math.PI * 2 * i) / 12;
+                const velocity = 50 + Math.random() * 50;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+
+                particle.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${vx}px, ${vy}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 800,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+
+                setTimeout(() => particle.remove(), 800);
+            }
+            
+            playPopSound();
+            setTimeout(() => balloon.remove(), 300);
+            
+            // Créer un nouveau ballon après 2 secondes
+            setTimeout(createBalloons, 2000);
+        }
+
+        // Traînée de particules au survol
+        let mouseTrailActive = true;
+        document.addEventListener('mousemove', function(e) {
+            if (mouseTrailActive && Math.random() > 0.7) {
+                const trail = document.createElement('div');
+                trail.className = 'cursor-trail';
+                const colors = ['#d4af37', '#f0c654', '#c9a961', '#e8d7a1', '#b8964f', '#daa520'];
+                trail.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                trail.style.left = e.pageX + 'px';
+                trail.style.top = e.pageY + 'px';
+                document.body.appendChild(trail);
+
+                trail.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 0.8 },
+                    { transform: `translate(${(Math.random() - 0.5) * 30}px, ${(Math.random() - 0.5) * 30}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 1000,
+                    easing: 'ease-out'
+                });
+
+                setTimeout(() => trail.remove(), 1000);
+            }
+        });
+
+        // Créer des confettis
+        function createConfetti() {
+            const colors = ['#d4af37', '#f0c654', '#c9a961', '#e8d7a1', '#b8964f', '#daa520'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    document.body.appendChild(confetti);
+
+                    const duration = 3000 + Math.random() * 2000;
+                    const xMovement = (Math.random() - 0.5) * 200;
+                    
+                    confetti.animate([
+                        { transform: `translateY(0) translateX(0) rotate(0deg)`, opacity: 1 },
+                        { transform: `translateY(${window.innerHeight + 10}px) translateX(${xMovement}px) rotate(${360 * (Math.random() > 0.5 ? 1 : -1)}deg)`, opacity: 0 }
+                    ], {
+                        duration: duration,
+                        easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                    });
+
+                    setTimeout(() => confetti.remove(), duration);
+                }, i * 30);
+            }
+        }
+
+        // Clic n'importe où pour des feux d'artifice
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName !== 'BUTTON' && !e.target.classList.contains('balloon')) {
+                explodeFirework(e.pageX, e.pageY, getRandomColor());
+                playFireworkSound();
+            }
+        });
+
+        // SPECTACLE AUTOMATIQUE FUN
+        function launchSpectacularShow() {
+            // Masquer le contenu principal
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            
+            // Réinitialiser les éléments du spectacle
+            const countdownEl = document.getElementById('countdown');
+            const celebrationEl = document.getElementById('celebrationText');
+            countdownEl.style.display = 'block';
+            celebrationEl.style.display = 'block';
+            
+            // Lancer le compte à rebours
+            startCountdown();
+        }
+
+        function startCountdown() {
+            const countdownEl = document.getElementById('countdown');
+            let count = 3;
+            
+            const countInterval = setInterval(() => {
+                if (count > 0) {
+                    countdownEl.textContent = count;
+                    countdownEl.style.animation = 'countdownPulse 1s ease-out';
+                    
+                    // Mini explosion à chaque chiffre
+                    for (let i = 0; i < 20; i++) {
+                        setTimeout(() => {
+                            const x = window.innerWidth / 2 + (Math.random() - 0.5) * 300;
+                            const y = window.innerHeight / 2 + (Math.random() - 0.5) * 300;
+                            explodeFirework(x, y, getRandomColor());
+                        }, i * 20);
+                    }
+                    
+                    count--;
+                } else {
+                    clearInterval(countInterval);
+                    countdownEl.style.display = 'none';
+                    launchMainSpectacle();
+                }
+                
+                setTimeout(() => {
+                    countdownEl.style.animation = '';
+                }, 1000);
+            }, 1200);
+        }
+
+        function launchMainSpectacle() {
+            const celebrationEl = document.getElementById('celebrationText');
+            celebrationEl.textContent = 'BONNE ANNÉE 2026 !';
+            celebrationEl.style.animation = 'celebrationBurst 4s ease-out';
+            
+            // Mega explosion de confettis
+            for (let i = 0; i < 200; i++) {
+                setTimeout(() => {
+                    createConfettiPiece();
+                }, i * 10);
+            }
+            
+            // Pattern en cercle de feux d'artifice
+            setTimeout(() => {
+                launchCirclePattern();
+            }, 500);
+            
+            // Pattern en cascade
+            setTimeout(() => {
+                launchCascadePattern();
+            }, 2000);
+            
+            // Pattern en spirale
+            setTimeout(() => {
+                launchSpiralPattern();
+            }, 3500);
+            
+            // Finale explosive
+            setTimeout(() => {
+                launchFinaleExplosion();
+            }, 5000);
+            
+            // Restaurer le contenu
+            setTimeout(() => {
+                celebrationEl.style.display = 'none';
+                const container = document.querySelector('.container');
+                container.style.opacity = '1';
+                
+                // Continuer avec des feux d'artifice aléatoires
+                startRandomFireworks();
+            }, 6500);
+        }
+
+        function launchCirclePattern() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const radius = 250;
+            
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const angle = (Math.PI * 2 * i) / 12;
+                    const x = centerX + Math.cos(angle) * radius;
+                    const y = centerY + Math.sin(angle) * radius;
+                    explodeFirework(x, y, getRandomColor());
+                }, i * 80);
+            }
+        }
+
+        function launchCascadePattern() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const x = (window.innerWidth / 16) * (i + 1);
+                    const y = 100 + Math.random() * 200;
+                    explodeFirework(x, y, getRandomColor());
+                }, i * 100);
+            }
+        }
+
+        function launchSpiralPattern() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const angle = (Math.PI * 2 * i) / 5;
+                    const radius = 50 + i * 15;
+                    const x = centerX + Math.cos(angle) * radius;
+                    const y = centerY + Math.sin(angle) * radius;
+                    explodeFirework(x, y, getRandomColor());
+                }, i * 80);
+            }
+        }
+
+        function launchFinaleExplosion() {
+            shakeScreen();
+            
+            // Explosion massive partout
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight * 0.8;
+                    explodeFirework(x, y, getRandomColor());
+                }, i * 50);
+            }
+            
+            // Super confettis
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    createConfettiPiece();
+                }, i * 15);
+            }
+        }
+
+        function startRandomFireworks() {
+            // Continuer avec des feux d'artifice aléatoires pendant 10 secondes
+            let count = 0;
+            const randomInterval = setInterval(() => {
+                if (count < 20) {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight * 0.7;
+                    explodeFirework(x, y, getRandomColor());
+                    count++;
+                } else {
+                    clearInterval(randomInterval);
+                }
+            }, 400);
+        }
+
+        function createConfettiPiece() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = '-10px';
+            confetti.style.backgroundColor = getRandomColor();
+            confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+            confetti.style.width = (5 + Math.random() * 10) + 'px';
+            confetti.style.height = (5 + Math.random() * 10) + 'px';
+            document.body.appendChild(confetti);
+
+            const duration = 3000 + Math.random() * 2000;
+            const xMovement = (Math.random() - 0.5) * 300;
+            
+            confetti.animate([
+                { transform: `translateY(0) translateX(0) rotate(0deg)`, opacity: 1 },
+                { transform: `translateY(${window.innerHeight + 10}px) translateX(${xMovement}px) rotate(${360 * (Math.random() > 0.5 ? 1 : -1)}deg)`, opacity: 0 }
+            ], {
+                duration: duration,
+                easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+            });
+
+            setTimeout(() => confetti.remove(), duration);
+        }
+
+        // Grand spectacle de feux d'artifice
+        function launchBigFireworks() {
+            const colors = ['#d4af37', '#f0c654', '#c9a961', '#e8d7a1', '#b8964f', '#daa520', '#ffd700', '#fff8dc'];
+            
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * (window.innerHeight * 0.7);
+                    explodeFirework(x, y, colors[Math.floor(Math.random() * colors.length)]);
+                    playFireworkSound();
+                }, i * 200);
+            }
+            
+            createConfetti();
+            shakeScreen();
+        }
+
+        function explodeFirework(x, y, color) {
+            const particles = 40;
+            for (let i = 0; i < particles; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.backgroundColor = color;
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.boxShadow = `0 0 10px ${color}`;
+                document.body.appendChild(firework);
+
+                const angle = (Math.PI * 2 * i) / particles;
+                const velocity = 100 + Math.random() * 150;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+
+                firework.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${vx}px, ${vy}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 500,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+
+                setTimeout(() => firework.remove(), 1500);
+            }
+        }
+
+        function getRandomColor() {
+            const colors = ['#d4af37', '#f0c654', '#c9a961', '#e8d7a1', '#b8964f', '#daa520', '#ffd700', '#fff8dc'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // Effet de secousse
+        function shakeScreen() {
+            document.querySelector('.container').classList.add('shake');
+            setTimeout(() => {
+                document.querySelector('.container').classList.remove('shake');
+            }, 500);
+        }
+
+        function playFireworkSound() {
+            // Son désactivé pour une expérience plus élégante
+        }
+
+        function playPopSound() {
+            // Son désactivé pour une expérience plus élégante
+        }
+
+        // Lancer automatiquement au chargement
+        window.addEventListener('load', () => {
+            createStars();
+            createBalloons();
+            
+            // Lancer le spectacle immédiatement
+            launchSpectacularShow();
+            
+            // Animation de texte au survol
+            document.querySelector('.year').addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.1) rotate(5deg)';
+            });
+            
+            document.querySelector('.year').addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+        // Ajouter un effet au survol du bouton
+        document.querySelector('.btn-fireworks').addEventListener('mouseenter', function() {
+            this.style.background = 'linear-gradient(135deg, #f0c654 0%, #d4af37 100%)';
+        });
+
+        document.querySelector('.btn-fireworks').addEventListener('mouseleave', function() {
+            this.style.background = 'linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%)';
+        });
+
+        // Easter egg : double-clic pour effet spécial
+        document.addEventListener('dblclick', function(e) {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    explodeFirework(
+                        e.pageX + (Math.random() - 0.5) * 100,
+                        e.pageY + (Math.random() - 0.5) * 100,
+                        getRandomColor()
+                    );
+                }, i * 100);
+            }
+        });
+    </script>
+</body>
+</html>
